@@ -1,0 +1,22 @@
+version: "3"
+services:
+    piston:
+        image: ghcr.io/engineer-man/piston
+        container_name: codex_piston
+        restart: unless-stopped
+        privileged: true
+        ports:
+            - "2000:2000"
+        volumes:
+            - ./piston-data:/piston
+        tmpfs:
+            - /piston/jobs
+        environment:
+            # Limites max que les clients peuvent demander (en ms)
+            PISTON_RUN_TIMEOUT: 10000 # 10 secondes
+            PISTON_COMPILE_TIMEOUT: 15000 # 15 secondes
+            # Limites mémoire max (en bytes), -1 = pas de limite
+            PISTON_RUN_MEMORY_LIMIT: 256000000 # 256 MB
+            PISTON_COMPILE_MEMORY_LIMIT: 512000000 # 512 MB
+            # Taille max de l'output (en bytes)
+            PISTON_OUTPUT_MAX_SIZE: 2048

@@ -1,0 +1,17 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "commonjs",
+        "outDir": "./dist",
+        "rootDir": "./src",
+        "strict": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "resolveJsonModule": true,
+        "paths": {
+          "@codex/shared": ["../../packages/shared/events.ts"],
+          "@codex/shared/events": ["../../packages/shared/events.ts"]
+        }
+    },
+    "include": ["src/**/*"]
+}
